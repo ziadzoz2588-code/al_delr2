@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Digital Code Hub | تسجيل الدخول</title>
+  <!-- Google Fonts for clean modern look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0f2c 0%, #0b112e 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    /* animated background grid effect */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(79, 114, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 114, 255, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* main card container */
+    .login-container {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(15, 20, 45, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(79, 114, 255, 0.2);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+      z-index: 2;
+    }
+
+    .login-card {
+      padding: 2.2rem 2rem 2rem 2rem;
+    }
+
+    /* header / logo area */
+    .brand {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .brand h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(120deg, #FFFFFF, #9bb2ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .brand p {
+      color: #8e9bcf;
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+      font-weight: 400;
+    }
+
+    /* form elements */
+    .input-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .input-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #cbd5ff;
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+    .input-label i {
+      font-size: 0.9rem;
+      color: #4f72ff;
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(10, 14, 35, 0.7);
+      border: 1px solid #2a3260;
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      color: #f0f3ff;
+      font-weight: 500;
+      transition: all 0.2s;
+      outline: none;
+      font-family: 'Inter', monospace;
+    }
+    .input-field:focus {
+      border-color: #4f72ff;
+      box-shadow: 0 0 0 3px rgba(79, 114, 255, 0.3);
+      background: rgba(20, 26, 55, 0.9);
+    }
+    .input-field::placeholder {
+      color: #5a679b;
+      font-weight: 400;
+    }
+
+    /* flex row remember + forgot */
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      color: #b9c3ff;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .checkbox-wrapper input {
+      width: 1rem;
+      height: 1rem;
+      accent-color: #4f72ff;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: #8e9eff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .forgot-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* login button */
+    .login-btn {
+      width: 100%;
+      background: linear-gradient(95deg, #4f72ff, #6d4eff);
+      border: none;
+      border-radius: 2rem;
+      padding: 0.9rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 18px rgba(79, 114, 255, 0.3);
+      margin-bottom: 1.8rem;
+    }
+    .login-btn i {
+      font-size: 1rem;
+    }
+    .login-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 12px 24px rgba(79, 114, 255, 0.4);
+    }
+    .login-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* register section */
+    .register-section {
+      text-align: center;
+      border-top: 1px solid rgba(79, 114, 255, 0.3);
+      padding-top: 1.6rem;
+      margin-top: 0.2rem;
+    }
+    .register-text {
+      color: #b5c0f0;
+      font-size: 0.9rem;
+    }
+    .register-link {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      background: rgba(79, 114, 255, 0.2);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2rem;
+      transition: 0.2s;
+      margin-left: 0.3rem;
+    }
+    .register-link:hover {
+      background: #4f72ff;
+      color: white;
+    }
+
+    /* footer */
+    .footer-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #6a74aa;
+      margin-top: 1.8rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed rgba(79, 114, 255, 0.2);
+    }
+
+    /* toast notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: #1e253e;
+      backdrop-filter: blur(12px);
+      padding: 0.8rem 1.6rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 500;
+      font-size: 0.9rem;
+      z-index: 1000;
+      transition: all 0.2s ease;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      border-left: 4px solid #4f72ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+      pointer-events: none;
+    }
+
+    /* response panel */
+    .demo-badge {
+      text-align: center;
+      margin-top: 0.8rem;
+      font-size: 0.7rem;
+      color: #5b669b;
+    }
+
+    @media (max-width: 500px) {
+      .login-card {
+        padding: 1.8rem;
+      }
+      .brand h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-card">
+    <div class="brand">
+      <h1>DIGITAL CODE HUB</h1>
+      <p><i class="fas fa-code"></i> منصة المطورين الرقمية</p>
+    </div>
+
+    <!-- login form -->
+    <form id="loginForm" action="#" method="post">
+      <div class="input-group">
+        <div class="input-label">
+          <i class="fas fa-envelope"></i>
+          <span>Email</span>
+        </div>
+        <input type="email" id="emailInput" class="input-field" placeholder="example@digitalhub.com" autocomplete="email" required>
+      </div>
+
+      <div class="input-group">
+        <div class="input-label">
+          <i class="fas fa-lock"></i>
+          <span>Password</span>
+        </div>
+        <input type="password" id="passwordInput" class="input-field" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+
+      <div class="options-row">
+        <label class="checkbox-wrapper">
+          <input type="checkbox" id="rememberCheckbox"> 
+          <span>Remember me</span>
+        </label>
+        <a href="#" id="forgotPasswordLink" class="forgot-link"><i class="fas fa-key"></i> Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn" id="loginButton">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+    </form>
+
+    <div class="register-section">
+      <span class="register-text">Don't have an account?</span>
+      <a href="#" id="registerLink" class="register-link">Register <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="footer-note">
+      © 2023 Digital code hub. All rights reserved.
+    </div>
+    <div class="demo-badge">
+      <i class="fas fa-terminal"></i> demo: admin@digitalhub.com / password: 123456
+    </div>
+  </div>
+</div>
+
+<div id="toastMessage" class="toast-msg">
+  <i class="fas fa-circle-info"></i> <span id="toastText">مرحباً</span>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const emailInput = document.getElementById('emailInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const rememberCheckbox = document.getElementById('rememberCheckbox');
+    const loginForm = document.getElementById('loginForm');
+    const forgotLink = document.getElementById('forgotPasswordLink');
+    const registerBtn = document.getElementById('registerLink');
+    const toastMsgDiv = document.getElementById('toastMessage');
+    const toastTextSpan = document.getElementById('toastText');
+
+    // Helper function to show toast messages (like a notification)
+    function showToast(message, isError = false) {
+      toastTextSpan.innerText = message;
+      toastMsgDiv.classList.add('show');
+      // change left border color based on type
+      if (isError) {
+        toastMsgDiv.style.borderLeftColor = "#ff5e7e";
+      } else {
+        toastMsgDiv.style.borderLeftColor = "#4f72ff";
+      }
+      setTimeout(() => {
+        toastMsgDiv.classList.remove('show');
+      }, 2800);
+    }
+
+    // Predefined credentials (for demo purposes)
+    // Accepts any email with password "123456" OR specific demo account 
+    // to show smooth login interaction.
+    const DEMO_CREDENTIALS = [
+      { email: "admin@digitalhub.com", password: "123456" },
+      { email: "user@codehub.com", password: "123456" }
+    ];
+
+    // function to validate credentials
+    function validateCredentials(email, password) {
+      if (!email || !password) return false;
+      // trim and lower case email (case insensitive)
+      const normalizedEmail = email.trim().toLowerCase();
+      const trimmedPass = password.trim();
+      return DEMO_CREDENTIALS.some(cred => 
+        cred.email.toLowerCase() === normalizedEmail && cred.password === trimmedPass
+      );
+    }
+
+    // Save to localStorage if "Remember me" is checked
+    function saveRememberedUser(email, password, remember) {
+      if (remember) {
+        localStorage.setItem('rememberedEmail', email);
+        localStorage.setItem('rememberedPassword', password);
+        localStorage.setItem('rememberFlag', 'true');
+      } else {
+        localStorage.removeItem('rememberedEmail');
+        localStorage.removeItem('rememberedPassword');
+        localStorage.setItem('rememberFlag', 'false');
+      }
+    }
+
+    // Load remembered credentials on page load
+    function loadRememberedCredentials() {
+      const rememberFlag = localStorage.getItem('rememberFlag');
+      if (rememberFlag === 'true') {
+        const savedEmail = localStorage.getItem('rememberedEmail');
+        const savedPass = localStorage.getItem('rememberedPassword');
+        if (savedEmail && savedPass) {
+          emailInput.value = savedEmail;
+          passwordInput.value = savedPass;
+          rememberCheckbox.checked = true;
+        } else {
+          rememberCheckbox.checked = false;
+        }
+      } else {
+        rememberCheckbox.checked = false;
+      }
+    }
+
+    // Handle login logic (UI & validation)
+    function performLogin(event) {
+      event.preventDefault();  // prevent page reload
+
+      const email = emailInput.value;
+      const password = passwordInput.value;
+      const remember = rememberCheckbox.checked;
+
+      // Basic validation: fields not empty
+      if (!email.trim()) {
+        showToast("✉️ الرجاء إدخال البريد الإلكتروني", true);
+        emailInput.focus();
+        return;
+      }
+      if (!password.trim()) {
+        showToast("🔒 الرجاء إدخال كلمة المرور", true);
+        passwordInput.focus();
+        return;
+      }
+
+      // Validate against demo credentials
+      const isValid = validateCredentials(email, password);
+      if (isValid) {
+        // success: save remember state
+        saveRememberedUser(email.trim(), password.trim(), remember);
+        // success message with interactive response
+        showToast(`✅ مرحباً بك ${email.split('@')[0]}! تم تسجيل الدخول بنجاح.`, false);
+        
+        // Simulate a smooth redirect / change UI (just a demo effect)
+        // Here we can visually indicate login success but keep same page (realistic simulation)
+        // we also add a little style enhancement: disable button for 1 sec to avoid double click
+        const loginBtn = document.getElementById('loginButton');
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> جاري التوجيه...';
+        
+        // after short delay, we simulate moving to dashboard: but we just reset button & show final success 
+        // according to requirement "تعمل نفوذ واجهة تفاعلية كاملة" so we provide feedback and reset or "dashboard" simulation.
+        setTimeout(() => {
+          // Instead of actual redirect, show a success modal / reset button state
+          loginBtn.disabled = false;
+          loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+          // For extra: we could reset form but we prefer to display an in-card success message? but better keep it clean
+          // but according to user request: يعمل نفس الواجهة مع وظائف كاملة, so we demonstrate functional login.
+          // We can optionally replace card with welcome temporary message? but that might be too intrusive.
+          // For better UX, show a bigger toast with dashboard simulation.
+          showToast(`🎉 تم الدخول إلى DIGITAL CODE HUB بنجاح!`, false);
+          // Additionally, we can also add a temporary badge at the top, but not necessary.
+        }, 1300);
+        
+      } else {
+        // error case: wrong credentials
+        showToast("❌ البريد الإلكتروني أو كلمة المرور غير صحيحة", true);
+        // shake effect on container?
+        const container = document.querySelector('.login-container');
+        container.style.transform = 'translateX(4px)';
+        setTimeout(() => { container.style.transform = ''; }, 100);
+        container.style.transform = 'translateX(-4px)';
+        setTimeout(() => { container.style.transform = ''; }, 150);
+        // clear password field optionally for security? but keep as is.
+        passwordInput.value = '';   // clear wrong password for security
+        passwordInput.focus();
+      }
+    }
+
+    // Forgot password interactive logic: shows hint/toast
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      showToast("📧 سيتم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني (تجريبي)", false);
+      // optional: we could prompt user to enter email
+      const currentEmail = emailInput.value.trim();
+      if (currentEmail) {
+        showToast(`✨ تم إرسال تعليمات الاستعادة إلى ${currentEmail} (محاكاة)`, false);
+      } else {
+        showToast("📧 الرجاء إدخال بريدك الإلكتروني أولاً لاستعادة كلمة المرور", true);
+        emailInput.focus();
+      }
+    }
+
+    // Register link: interactive simulation
+    function handleRegister(e) {
+      e.preventDefault();
+      showToast("📝 فتح نموذج التسجيل الجديد (نسخة تجريبية) - قم بإنشاء حساب بسهولة", false);
+      // we can simulate a future registration form, but for demo we just show toast and optionally fill default suggestion
+      // Could also prepopulate an example for convenience
+      const demoEmailSuggestion = "newuser@digitalhub.com";
+      if (!emailInput.value) {
+        emailInput.value = demoEmailSuggestion;
+        showToast("✏️ جرب البريد: newuser@digitalhub.com وكلمة المرور 123456 للتسجيل (وضع العرض)", false);
+      } else {
+        // Notify that demo registration will use same demo pattern
+        showToast("🔧 يمكنك التسجيل بسهولة، لكن في هذا الإصدار التجريبي استخدم admin@digitalhub.com / 123456", false);
+      }
+    }
+
+    // Extra: add an interactive feature: double click on brand shows info
+    const brandElement = document.querySelector('.brand h1');
+    if (brandElement) {
+      brandElement.addEventListener('dblclick', function() {
+        showToast("🚀 Digital Code Hub — منصة متكاملة لتطوير البرمجيات", false);
+      });
+    }
+
+    // attach event listeners
+    loginForm.addEventListener('submit', performLogin);
+    forgotLink.addEventListener('click', handleForgotPassword);
+    registerBtn.addEventListener('click', handleRegister);
+    
+    // optional: add enter key handling already covered by form submit
+    // load any saved credentials from localStorage
+    loadRememberedCredentials();
+
+    // additional small interactive effect: when user focuses on any field, slight glow (handled by CSS)
+    // simulate dynamic placeholder message for password hint (on focus)
+    passwordInput.addEventListener('focus', () => {
+      // just a playful hint if needed, but optional
+    });
+    
+    // also we provide a small live validation tip? but fine
+    // extra security: prevent xss, everything safe.
+    console.log("✅ واجهة تسجيل الدخول التفاعلية جاهزة (Digital Code Hub)");
+  })();
+</script>
+</body>
+  </html>
